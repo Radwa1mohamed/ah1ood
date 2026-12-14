@@ -839,10 +839,10 @@
         }
 
         .about-image-wrapper {
-            width: 220px;
-            height: 270px;
+            width: 230px;
+            height: 230px;
             background-color: var(--pigeon-purple-light, #f3e5f5);
-            border-radius: 24px;
+            border-radius: 50%;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -850,15 +850,19 @@
             box-shadow: 0 12px 25px rgba(59, 9, 117, 0.08);
             border: 2px solid rgba(156, 39, 176, 0.3);
             flex-shrink: 0;
+             margin: 0 auto;
 
             position: relative;
             transition: transform 0.5s ease, box-shadow 0.5s ease;
         }
 
         .about-image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+           
+         width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+            
 
         }
 
@@ -2380,28 +2384,82 @@
 
         /* Decorative Pigeon */
 
-        .testimonial-dove {
-            position: absolute;
-            width: 85px;
-            height: auto;
-            object-fit: contain;
-            z-index: 5;
-            pointer-events: none;
-            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.15));
-            animation: testimonialDoveFloat 3.5s ease-in-out infinite;
-        }
+       
+/* Decorative Pigeon */
 
-        .dove-right {
-            top: -35px;
-            right: -35px;
-        }
+/* Pigeon holding the card from outside */
 
-        .dove-left {
-            bottom: 30px;
-            left: -35px;
-            transform: scaleX(-1);
-            animation-delay: 0.8s;
-        }
+.testimonial-card {
+    position: relative;
+    overflow: visible;
+}
+
+.testimonial-dove {
+    position: absolute;
+    width: 135px;
+    height: 135px;
+    object-fit: contain;
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.12));
+    animation: testimonialDoveFloat 3.5s ease-in-out infinite;
+
+
+
+    width: 110px;
+    height: 110px;
+}
+
+/* الحمامة على البوكس الشمال */
+.dove-right {
+    top: -55px;
+    right: -70px;
+    left: auto;
+}
+
+/* الحمامة على البوكس اليمين */
+.dove-left {
+    top: -55px;
+    left: -50px;
+    right: auto;
+}
+
+
+@media (max-width: 768px) {
+    .testimonial-dove {
+        width: 110px;
+        height: 110px;
+    }
+
+    .dove-right {
+        top: -95px;
+        right: -20px;
+    }
+
+    .dove-left {
+        top: -95px;
+        left: -20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .testimonial-dove {
+        width: 95px;
+        height: 95px;
+    }
+
+    .dove-right {
+        top: -82px;
+        right: -15px;
+    }
+
+    .dove-left {
+        top: -82px;
+        left: -15px;
+    }
+}
+
+
 
         @keyframes testimonialDoveFloat {
 
