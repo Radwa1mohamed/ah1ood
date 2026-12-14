@@ -3197,3 +3197,26 @@
     }
 }
 
+
+/* 📱 Mobile Fix - Traveling Dove follows the vertical route */
+
+@media (max-width: 768px) {
+
+    .alleys-grid-container::before {
+        left: 22px;
+        transform: none;
+    }
+
+    .traveling-route-dove {
+        left: 22px !important;
+        transform: translate(-50%, -50%) !important;
+        width: 40px;
+        height: 40px;
+        z-index: 10;
+    }
+
+    .traveling-route-dove img {
+        width: 26px;
+        height: auto;
+    }
+}
