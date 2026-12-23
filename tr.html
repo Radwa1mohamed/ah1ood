@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عهود | تنفيذ تريند سريع - ساحة الحرم التسويقي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        creamy: '#fbf9f6',
+                        'pigeon-light': '#f3e5f5',
+                        'pigeon-purple': '#9c27b0',
+                        'pigeon-dark': '#3b0975',
+                        'gold-accent': '#c53acc',
+                        'text-dark': '#120626',
+                        'text-muted': '#534963',
+                        'emerald-sheen': '#00b894'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-creamy: #fbf9f6;
+            --pigeon-purple: #9c27b0;
+            --pigeon-purple-dark: #3b0975;
+            --gold-accent: #c53acc;
+            --text-dark: #120626;
+            --text-muted: #534963;
+            --feather-grad-1: linear-gradient(135deg, #3b0975 0%, #9c27b0 55%, #00b894 100%);
+            --feather-grad-3: linear-gradient(135deg, #c53acc 0%, #9c27b0 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background:
+                radial-gradient(circle at 14% 10%, rgba(197, 58, 204, 0.12), transparent 36%),
+                radial-gradient(circle at 86% 18%, rgba(0, 184, 148, 0.12), transparent 36%),
+                var(--bg-creamy);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        #feathers-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(156, 39, 176, 0.18);
+        }
+
+        .gradient-text {
+            background: var(--feather-grad-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Stacked Trend Carousel Cards */
+        .trend-deck {
+            position: relative;
+            padding-top: 8px;
+            padding-left: 8px;
+        }
+
+        .trend-layer-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(59, 9, 117, 0.16), rgba(0, 184, 148, 0.16));
+            border: 1px solid rgba(156, 39, 176, 0.22);
+            transform: translate(-8px, -8px) rotate(-2.5deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .trend-layer-mid {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: rgba(243, 229, 245, 0.72);
+            border: 1px solid rgba(197, 58, 204, 0.22);
+            transform: translate(-4px, -4px) rotate(-1deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .trend-card {
+            border-radius: 20px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .trend-deck:hover .trend-layer-back {
+            transform: translate(-12px, -11px) rotate(-4deg);
+        }
+
+        .trend-deck:hover .trend-layer-mid {
+            transform: translate(-6px, -6px) rotate(-1.8deg);
+        }
+
+        .trend-deck:hover .trend-card {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 34px -14px rgba(59, 9, 117, 0.25);
+        }
+
+        .ig-frame {
+            width: 100%;
+            height: 360px;
+            border: 0;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .modal-ig-frame {
+            width: 100%;
+            height: 410px;
+            border: 0;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .pulse-badge {
+            background: linear-gradient(135deg, #c53acc 0%, #00b894 100%);
+            color: #fff;
+        }
+
+        /* Full Footer Matching sc.html */
+        .master-footer {
+            position: relative;
+            background: linear-gradient(135deg, #210444 0%, #3b0975 60%, #170230 100%);
+            color: #ffffff;
+            padding: 4rem 1.5rem 1.5rem 1.5rem;
+            margin-top: 4rem;
+            border-radius: 40px 40px 0 0;
+            overflow: hidden;
+            direction: rtl;
+            box-shadow: 0 -15px 40px rgba(33, 4, 68, 0.25);
+        }
+
+        .footer-pigeon-bg {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .footer-top-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.8fr;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-pigeon-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f3e5f5;
+            font-size: 1.1rem;
+        }
+
+        .footer-brand-header h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            margin: 0;
+        }
+
+        .brand-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .footer-social-btn {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.35s ease;
+        }
+
+        .footer-social-btn:hover {
+            background: #8e24aa;
+            border-color: #e1bee7;
+            transform: translateY(-4px) scale(1.08);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 35px;
+            height: 3px;
+            background: #8e24aa;
+            border-radius: 2px;
+        }
+
+        .footer-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-menu li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-menu a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-menu a i {
+            font-size: 0.7rem;
+            color: #8e24aa;
+        }
+
+        .footer-menu a:hover {
+            color: #fff;
+            transform: translateX(-6px);
+        }
+
+        .footer-principles-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-principles-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .footer-principles-list i {
+            color: #e1bee7;
+            background: rgba(142, 36, 170, 0.25);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-principles-list strong {
+            display: block;
+            color: #fff;
+            font-size: 0.92rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .footer-principles-list span {
+            display: block;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .footer-divider {
+            max-width: 1150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            margin: 3rem auto 1.5rem auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bottom-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .copyright-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .copyright-text strong {
+            color: #fff;
+        }
+
+        .developer-credit {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .dev-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(37, 211, 102, 0.15);
+            color: #25d366;
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.35s ease;
+        }
+
+        .dev-whatsapp-btn:hover {
+            background: #25d366;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 992px) {
+            .footer-top-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .brand-col {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .master-footer {
+                padding-top: 3.5rem;
+                border-radius: 30px 30px 0 0;
+            }
+
+            .footer-top-container {
+                grid-template-columns: 1fr;
+                gap: 2.2rem;
+            }
+
+            .brand-col {
+                grid-column: span 1;
+            }
+
+            .footer-bottom-container {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between">
+    <canvas id="feathers-canvas"></canvas>
+
+    <div class="relative z-10 flex-1">
+        <!-- Header -->
+        <header class="max-w-6xl mx-auto px-4 pt-7 pb-5 text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-card text-[11px] font-extrabold text-pigeon-dark mb-2.5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-sheen animate-ping"></span>
+                <span>خدمة تنفيذ تريند سريع</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="relative mb-2.5">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-pigeon-purple via-gold-accent to-emerald-sheen rounded-full blur opacity-70">
+                    </div>
+                    <img src="imgs/add.jpg" alt="عهود | التسويق بالمحتوى"
+                        class="relative w-20 h-20 rounded-full object-cover border-2 border-white shadow-xl">
+                </div>
+
+                <h1 class="text-xl sm:text-3xl font-black text-text-dark">
+                    تنفيذ تريند سريع <span class="gradient-text">| 4 Carousels</span>
+                </h1>
+                <p class="text-text-muted text-xs max-w-xl mt-1.5 leading-relaxed font-semibold">
+                    اقتناص اللحظة وصياغة الكاروسل بنفس هوية ساحة الحرم التسويقي بسرعة تحافظ على جودة الرسالة وقوة
+                    الانتشار.
+                </p>
+
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    <a href="sc.html"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold glass-card text-pigeon-dark hover:border-pigeon-purple transition">
+                        <i class="fa-solid fa-clapperboard text-emerald-sheen ml-1"></i> معرض الريلز
+                    </a>
+                    <a href="index.html"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-pigeon-dark text-white hover:bg-pigeon-purple transition">
+                        <i class="fa-solid fa-house ml-1"></i> الرئيسية
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Trend Carousels Grid -->
+        <main class="max-w-6xl mx-auto px-4">
+            <div id="trends-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="preview-modal"
+        class="fixed inset-0 z-50 bg-pigeon-dark/90 backdrop-blur-xl hidden items-center justify-center p-4">
+        <div
+            class="glass-card bg-white/95 max-w-md w-full rounded-3xl overflow-hidden shadow-2xl border border-pigeon-purple/25">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-pigeon-purple/10">
+                <div>
+                    <span id="modal-badge"
+                        class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full pulse-badge"></span>
+                    <h3 id="modal-title" class="text-sm font-black text-text-dark mt-1"></h3>
+                </div>
+                <button onclick="closePreview()"
+                    class="w-8 h-8 rounded-full bg-pigeon-dark/10 hover:bg-gold-accent hover:text-white transition flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-3.5">
+                <iframe id="modal-iframe" class="modal-ig-frame" loading="lazy" allowtransparency="true"></iframe>
+                <p id="modal-note" class="mt-2.5 text-xs text-text-muted leading-relaxed font-semibold"></p>
+                <div class="mt-3 flex items-center justify-between gap-2">
+                    <button onclick="copyUrl(activeTrend.url)"
+                        class="px-3 py-1.5 rounded-xl glass-card text-xs font-bold text-pigeon-dark">
+                        <i class="fa-regular fa-copy ml-1"></i> نسخ الرابط
+                    </button>
+                    <a id="modal-ig-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pigeon-purple to-gold-accent text-white text-xs font-extrabold">
+                        فتح على إنستجرام <i class="fa-solid fa-arrow-up-left-from-square mr-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pigeon-dark text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all">
+    </div>
+
+    <!-- Full Footer -->
+    <footer class="master-footer" id="main-footer">
+        <div class="footer-pigeon-bg"></div>
+
+        <div class="footer-top-container">
+            <div class="footer-col brand-col">
+                <div class="footer-brand-header">
+                    <div class="brand-pigeon-icon">
+                        <i class="fa-solid fa-dove"></i>
+                    </div>
+                    <h3>ساحة الحرم التسويقي</h3>
+                </div>
+                <p class="brand-description">
+                    أهلاً بك في ساحتي التسويقية! أنا صانعة محتوى ومستشارة تسويقية أؤمن بأن كل علامة تجارية لها رحلتها
+                    الخاصة. هنا نحول أفكارك إلى استراتيجيات متكاملة ومحتوى مؤثر يترك أثراً حقيقياً، لتتفرع خدماتك
+                    كالدروب والحارات نحو نجاح براندك وتصدره في السوق.
+                </p>
+                <div class="footer-social-links">
+                    <a href="#" class="footer-social-btn" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-btn" title="انستجرام"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="footer-social-btn" title="لينكد إن"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="footer-social-btn" title="منصة X"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4 class="footer-title">روابط الساحة</h4>
+                <ul class="footer-menu">
+                    <li><a href="index.html"><i class="fa-solid fa-chevron-left"></i> الصفحة الرئيسية</a></li>
+                    <li><a href="#about"><i class="fa-solid fa-chevron-left"></i> عن الساحة</a></li>
+                    <li><a href="#haram-services"><i class="fa-solid fa-chevron-left"></i> حارات الخدمات</a></li>
+                    <li><a href="#contact-map"><i class="fa-solid fa-chevron-left"></i> خريطة التواصل</a></li>
+                    <li><a href="#portfolio"><i class="fa-solid fa-chevron-left"></i> معرض الأعمال</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col vision-col">
+                <h4 class="footer-title">مبادئ الساحة</h4>
+                <ul class="footer-principles-list">
+                    <li>
+                        <i class="fa-solid fa-bullseye"></i>
+                        <div>
+                            <strong>استراتيجيات مبنية على بيانات</strong>
+                            <span>لا نعتمد على العشوائية، بل نخلق خططاً مدروسة.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-gem"></i>
+                        <div>
+                            <strong>جودة وتفرد المحتوى</strong>
+                            <span>صياغة رسائل تشبه براندك وتصل لقلب جمهورك.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div>
+                            <strong>أثر مستدام ونمو حقيقي</strong>
+                            <span>نتائج تضمن استمرارية نجاحك وتوسعك.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom-container">
+            <div class="copyright-text">
+                <p>© 2026 جميع الحقوق محفوظة لـ <strong>ساحة الحرم التسويقي</strong></p>
+            </div>
+
+            <div class="developer-credit">
+                <span>تم التطوير بكل شغف بواسطة:</span>
+                <a href="https://wa.me/201000000000?text=مرحباً%20رضوى،%20شاهدت%20تصميم%20موقع%20ساحة%20الحرم%20التسويقي%20وأود%20التواصل%20معك"
+                    target="_blank" class="dev-whatsapp-btn" rel="noopener noreferrer">
+                    <span class="dev-name">رضوى محمد</span>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const trendCarousels = [
+            {
+                id: 't1',
+                tag: 'تريند سريع',
+                code: 'DdEQKsQDdQN',
+                note: 'اقتناص سريع للزاوية الرائجة وتحويلها إلى شرائح تفاعلية.',
+                url: 'https://www.instagram.com/p/DdEQKsQDdQN/?evlk=MXUxY3k2YmZnb2xuNg==',
+                embedUrl: 'https://www.instagram.com/p/DdEQKsQDdQN/embed/'
+            },
+            {
+                id: 't2',
+                tag: 'تريند سريع',
+                code: 'DdEaV08Cg6u',
+                note: 'إيقاع بصري مباشر يرفع فرص الحفظ والمشاركة في ذروة التفاعل.',
+                url: 'https://www.instagram.com/p/DdEaV08Cg6u/?evlk=MWpobDBjbnZwN3A0ZA==',
+                embedUrl: 'https://www.instagram.com/p/DdEaV08Cg6u/embed/'
+            },
+            {
+                id: 't3',
+                tag: 'تريند سريع',
+                code: 'DdEQiD_jZrx',
+                note: 'ربط التريند بهوية البراند دون فقدان الوضوح أو المصداقية.',
+                url: 'https://www.instagram.com/p/DdEQiD_jZrx/?fqnt=MWt5MXI3OW04NXE2eQ==',
+                embedUrl: 'https://www.instagram.com/p/DdEQiD_jZrx/embed/'
+            },
+            {
+                id: 't4',
+                tag: 'تريند سريع',
+                code: 'DdG0cu1l-Io',
+                note: 'ختام يوجّه المتابع نحو التفاعل أو الرسالة المباشرة بذكاء.',
+                url: 'https://www.instagram.com/p/DdG0cu1l-Io/?cnvx=ZWgyMGY1bTVsZTN1',
+                embedUrl: 'https://www.instagram.com/p/DdG0cu1l-Io/embed/'
+            }
+        ];
+
+        let activeTrend = null;
+
+        function renderTrends() {
+            const grid = document.getElementById('trends-grid');
+            grid.innerHTML = trendCarousels.map(item => `
+                <article class="trend-deck">
+                    <div class="trend-layer-back"></div>
+                    <div class="trend-layer-mid"></div>
+                    <div class="trend-card glass-card relative overflow-hidden p-3 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="pulse-badge text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                                    <i class="fa-solid fa-bolt ml-1"></i>${item.tag}
+                                </span>
+                                <button onclick="openPreview('${item.id}')" class="text-[10px] font-bold text-pigeon-dark hover:text-gold-accent transition">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center ml-1"></i> تكبير
+                                </button>
+                            </div>
+
+                            <iframe src="${item.embedUrl}" class="ig-frame" loading="lazy" allowtransparency="true" title="${item.tag}"></iframe>
+
+                            <p class="mt-2 text-[10.5px] text-text-muted leading-relaxed bg-white/80 rounded-xl p-2 border border-pigeon-purple/10">
+                                ${item.note}
+                            </p>
+                        </div>
+
+                        <div class="mt-2.5 flex items-center justify-between gap-2 text-[10.5px]">
+                            <button onclick="copyUrl('${item.url}')" class="px-2.5 py-1 rounded-xl bg-white/85 font-bold text-text-muted hover:text-pigeon-dark transition">
+                                <i class="fa-regular fa-copy ml-1"></i> نسخ
+                            </button>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-pigeon-dark text-white font-extrabold hover:bg-pigeon-purple transition">
+                                إنستجرام <i class="fa-solid fa-arrow-up-left-from-square mr-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openPreview(id) {
+            activeTrend = trendCarousels.find(t => t.id === id);
+            if (!activeTrend) return;
+            document.getElementById('modal-badge').innerText = activeTrend.tag;
+            document.getElementById('modal-title').innerText = `تنفيذ تريند سريع • ${activeTrend.code}`;
+            document.getElementById('modal-note').innerText = activeTrend.note;
+            document.getElementById('modal-iframe').src = activeTrend.embedUrl;
+            document.getElementById('modal-ig-link').href = activeTrend.url;
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('preview-modal');
+            document.getElementById('modal-iframe').src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeTrend = null;
+        }
+
+        function copyUrl(url) {
+            navigator.clipboard?.writeText(url);
+            const el = document.getElementById('toast');
+            el.innerText = 'تم نسخ رابط الكاروسل بنجاح 🕊️';
+            el.classList.remove('opacity-0');
+            setTimeout(() => el.classList.add('opacity-0'), 2000);
+        }
+
+        (function initFeathers() {
+            const canvas = document.getElementById('feathers-canvas');
+            const ctx = canvas.getContext('2d');
+            const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+            resize();
+            addEventListener('resize', resize);
+            const items = Array.from({ length: 14 }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                r: Math.random() * 7 + 6, vy: Math.random() * 0.45 + 0.25,
+                angle: Math.random() * 360, color: Math.random() > 0.5 ? '#9c27b0' : '#00b894'
+            }));
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const f of items) {
+                    f.y += f.vy; f.x += Math.sin(f.y * 0.01) * 0.45; f.angle += 0.35;
+                    if (f.y > canvas.height + 20) { f.y = -20; f.x = Math.random() * canvas.width; }
+                    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle * Math.PI / 180);
+                    ctx.globalAlpha = 0.22; ctx.fillStyle = f.color;
+                    ctx.beginPath(); ctx.ellipse(0, 0, f.r * 0.45, f.r, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+
+        renderTrends();
+    </script>
+</body>
+
+</html>

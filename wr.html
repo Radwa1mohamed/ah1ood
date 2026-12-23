@@ -1,1 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عهود | معرض الكروسلات والمحتوى الثابت - ساحة الحرم التسويقي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        creamy: '#fbf9f6',
+                        'pigeon-light': '#f3e5f5',
+                        'pigeon-purple': '#9c27b0',
+                        'pigeon-dark': '#3b0975',
+                        'gold-accent': '#c53acc',
+                        'text-dark': '#120626',
+                        'text-muted': '#534963',
+                        'emerald-sheen': '#00b894'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-creamy: #fbf9f6;
+            --pigeon-purple: #9c27b0;
+            --pigeon-purple-dark: #3b0975;
+            --gold-accent: #c53acc;
+            --text-dark: #120626;
+            --feather-grad-1: linear-gradient(135deg, #3b0975 0%, #9c27b0 55%, #00b894 100%);
+            --feather-grad-3: linear-gradient(135deg, #c53acc 0%, #9c27b0 100%);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(156, 39, 176, 0.12), transparent 38%),
+                radial-gradient(circle at 88% 18%, rgba(0, 184, 148, 0.1), transparent 35%),
+                var(--bg-creamy);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        #feathers-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.87);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(156, 39, 176, 0.18);
+        }
+        .gradient-text {
+            background: var(--feather-grad-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .filter-btn.active {
+            background: var(--feather-grad-3);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(197, 58, 204, 0.32);
+        }
+        .deck-wrap { position: relative; padding-top: 7px; padding-left: 7px; }
+        .deck-layer {
+            position: absolute; inset: 0; border-radius: 18px;
+            background: linear-gradient(145deg, rgba(59, 9, 117, 0.18), rgba(197, 58, 204, 0.18));
+            border: 1px solid rgba(156, 39, 176, 0.25);
+            transform: translate(-6px, -6px) rotate(-2deg);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .content-card { border-radius: 18px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .content-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -12px rgba(59, 9, 117, 0.2); }
+        .ig-frame { width: 100%; height: 310px; border: 0; border-radius: 14px; background: #fff; }
+        .modal-ig-frame { width: 100%; height: 360px; border: 0; border-radius: 14px; background: #fff; }
+        .master-footer {
+            background: linear-gradient(135deg, #210444 0%, #3b0975 60%, #170230 100%);
+            color: #fff; padding: 3rem 1.5rem 1.5rem; margin-top: 4rem; border-radius: 36px 36px 0 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+    <canvas id="feathers-canvas"></canvas>
 
+    <div class="relative z-10 flex-1">
+        <header class="max-w-7xl mx-auto px-4 pt-8 pb-4 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold text-pigeon-dark mb-3">
+                <i class="fa-solid fa-layer-group text-gold-accent"></i>
+                <span>معرض الكروسلات والمحتوى الثابت</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <img src="imgs/add.jpg" alt="عهود | التسويق بالمحتوى" class="w-20 h-20 rounded-full object-cover border-2 border-white shadow-xl mb-2.5">
+                <h1 class="text-2xl sm:text-3xl font-black text-text-dark">
+                    عهود <span class="gradient-text">| Carousel & Static</span>
+                </h1>
+                <p class="text-text-muted text-xs sm:text-sm max-w-xl mt-1.5 font-semibold">
+                    عرض مباشر لمنشورات إنستجرام مع تفاصيل الكونتنت تحت كل بطاقة بنفس هوية ساحة الحرم التسويقي.
+                </p>
+
+                <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                    <a href="sc.html" class="px-4 py-1.5 rounded-full text-xs font-bold glass-card text-pigeon-dark hover:border-pigeon-purple transition">
+                        <i class="fa-solid fa-clapperboard text-emerald-sheen ml-1"></i> معرض الريلز
+                    </a>
+                    <a href="index.html" class="px-4 py-1.5 rounded-full text-xs font-bold bg-pigeon-dark text-white hover:bg-pigeon-purple transition">
+                        <i class="fa-solid fa-house ml-1"></i> الرئيسية
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <section class="max-w-7xl mx-auto px-4 sticky top-3 z-30 mb-6">
+            <div class="glass-card rounded-2xl p-2 flex items-center justify-between gap-2 shadow-lg">
+                <div id="filter-bar" class="flex items-center gap-2 overflow-x-auto">
+                    <button data-filter="all" onclick="setFilter('all', this)" class="filter-btn active px-4 py-1.5 rounded-xl text-xs font-bold transition shrink-0">الكل (7)</button>
+                    <button data-filter="carousel" onclick="setFilter('carousel', this)" class="filter-btn px-4 py-1.5 rounded-xl text-xs font-bold text-text-muted hover:text-pigeon-dark transition shrink-0">
+                        <i class="fa-solid fa-clone ml-1"></i> Carousel (3)
+                    </button>
+                    <button data-filter="static" onclick="setFilter('static', this)" class="filter-btn px-4 py-1.5 rounded-xl text-xs font-bold text-text-muted hover:text-pigeon-dark transition shrink-0">
+                        <i class="fa-regular fa-image ml-1"></i> Static (4)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <main class="max-w-7xl mx-auto px-4">
+            <div id="content-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-50 bg-pigeon-dark/90 backdrop-blur-xl hidden items-center justify-center p-4">
+        <div class="glass-card bg-white/95 max-w-md w-full rounded-3xl overflow-hidden shadow-2xl border border-pigeon-purple/25">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-pigeon-purple/10">
+                <div>
+                    <span id="modal-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-pigeon-light text-pigeon-dark"></span>
+                    <h3 id="modal-title" class="text-sm font-black text-text-dark mt-1"></h3>
+                </div>
+                <button onclick="closePreview()" class="w-8 h-8 rounded-full bg-pigeon-dark/10 hover:bg-gold-accent hover:text-white transition flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <iframe id="modal-iframe" class="modal-ig-frame" loading="lazy" allowtransparency="true"></iframe>
+                <p id="modal-copy" class="mt-3 text-xs text-text-muted leading-relaxed font-semibold"></p>
+                <div class="mt-3 flex items-center justify-between gap-2">
+                    <button onclick="copyUrl(activeItem.url)" class="px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-pigeon-dark">
+                        <i class="fa-regular fa-copy ml-1"></i> نسخ الرابط
+                    </button>
+                    <a id="modal-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pigeon-purple to-gold-accent text-white text-xs font-extrabold">
+                        فتح على إنستجرام <i class="fa-solid fa-arrow-up-left-from-square mr-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pigeon-dark text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all"></div>
+
+    <footer class="master-footer">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2 font-bold">
+                <i class="fa-solid fa-dove text-pigeon-light"></i>
+                <span>ساحة الحرم التسويقي — معرض الكروسلات والمحتوى الثابت</span>
+            </div>
+            <div class="text-white/75">© 2026 تطوير <strong class="text-white">رضوى محمد</strong></div>
+        </div>
+    </footer>
+
+    <script>
+        const contentItems = [
+            {
+                id: 'c1',
+                type: 'carousel',
+                typeLabel: 'Carousel',
+                code: 'DP_n-x4CCJ4',
+                title: 'كاروسل تسويقي #1',
+                angle: 'مقارنة وتموضع',
+                copy: 'إبراز الفروق الجوهرية في الرسالة التسويقية بأسلوب بصري سهل المسح وسريع الفهم.',
+                url: 'https://www.instagram.com/p/DP_n-x4CCJ4/?utm_source=ig_web_copy_link&evlk=NTc4MTIwNjQ2YQ==',
+                embedUrl: 'https://www.instagram.com/p/DP_n-x4CCJ4/embed/'
+            },
+            {
+                id: 's1',
+                type: 'static',
+                typeLabel: 'Static',
+                code: 'DJmRAOVsG2J',
+                title: 'منشور ثابت #1',
+                angle: 'Hook مركّز',
+                copy: 'قطعة Static تعتمد على جملة افتتاحية حادة وتباين واضح لالتقاط الانتباه في التايم لاين.',
+                url: 'https://www.instagram.com/p/DJmRAOVsG2J/?img_index=1&igsh=MXN3MzlxcmM5YXhiaw%3D%3D',
+                embedUrl: 'https://www.instagram.com/p/DJmRAOVsG2J/embed/'
+            },
+            {
+                id: 's2',
+                type: 'static',
+                typeLabel: 'Static',
+                code: 'DOnmaEAiOgD',
+                title: 'منشور ثابت #2',
+                angle: 'إطار عمل عملي',
+                copy: 'تحويل فكرة تسويقية مركبة إلى نقاط قابلة للتطبيق الفوري مع ختام يرفع معدل التحويل.',
+                url: 'https://www.instagram.com/p/DOnmaEAiOgD/?utm_source=ig_web_copy_link&fqnt=NTc4MTIwNjQ2YQ==',
+                embedUrl: 'https://www.instagram.com/p/DOnmaEAiOgD/embed/'
+            },
+            {
+                id: 'c2',
+                type: 'carousel',
+                typeLabel: 'Carousel',
+                code: 'DItJYYiMM9s',
+                title: 'كاروسل تسويقي #2',
+                angle: 'بناء سلطة البراند',
+                copy: 'هيكلة شرائح تعزز حضور العلامة التجارية وتدعم القرار الشرائي دون حشو زائد.',
+                url: 'https://www.instagram.com/p/DItJYYiMM9s/?igsh=MWkycWZwbWF0NWRubg%3D%3D',
+                embedUrl: 'https://www.instagram.com/p/DItJYYiMM9s/embed/'
+            },
+            {
+                id: 's3',
+                type: 'static',
+                typeLabel: 'Static',
+                code: 'DPYnyzijHyy',
+                title: 'منشور ثابت #3',
+                angle: 'سرد تعليمي متدرج',
+                copy: 'تصميم ثابت يفتح الفضول من الغلاف ويبني الثقة خطوة بخطوة حتى دعوة الحفظ والمشاركة.',
+                url: 'https://www.instagram.com/p/DPYnyzijHyy/?igsh=NTV1ejZlcDJmMW5w',
+                embedUrl: 'https://www.instagram.com/p/DPYnyzijHyy/embed/'
+            },
+            {
+                id: 's4',
+                type: 'static',
+                typeLabel: 'Static',
+                code: 'DG-sTIzItjo',
+                title: 'منشور ثابت #4',
+                angle: 'Hook مركّز',
+                copy: 'قطعة Static تعتمد على جملة افتتاحية حادة وتباين واضح لالتقاط الانتباه في التايم لاين.',
+                url: 'https://www.instagram.com/p/DG-sTIzItjo/?igsh=MXN6cTlncjJ5ZGs2dw%3D%3D',
+                embedUrl: 'https://www.instagram.com/p/DG-sTIzItjo/embed/'
+            },
+            {
+                id: 'c3',
+                type: 'carousel',
+                typeLabel: 'Carousel',
+                code: 'DNNmF7Doy0A',
+                title: 'كاروسل تسويقي #3',
+                angle: 'عرض مقارن',
+                copy: 'سلايدات تبرز الفروق الجوهرية بأسلوب بصري سهل المسح وسريع الفهم.',
+                url: 'https://www.instagram.com/p/DNNmF7Doy0A/?utm_source=ig_web_copy_link&dmpr=NTc4MTIwNjQ2YQ==',
+                embedUrl: 'https://www.instagram.com/p/DNNmF7Doy0A/embed/'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let activeItem = null;
+
+        function updateFilterCounts() {
+            const total = contentItems.length;
+            const carouselCount = contentItems.filter(i => i.type === 'carousel').length;
+            const staticCount = contentItems.filter(i => i.type === 'static').length;
+
+            const allBtn = document.querySelector('[data-filter="all"]');
+            const carBtn = document.querySelector('[data-filter="carousel"]');
+            const statBtn = document.querySelector('[data-filter="static"]');
+
+            if (allBtn) allBtn.textContent = `الكل (${total})`;
+            if (carBtn) carBtn.innerHTML = `<i class="fa-solid fa-clone ml-1"></i> Carousel (${carouselCount})`;
+            if (statBtn) statBtn.innerHTML = `<i class="fa-regular fa-image ml-1"></i> Static (${staticCount})`;
+        }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('content-grid');
+            const list = currentFilter === 'all' ? contentItems : contentItems.filter(i => i.type === currentFilter);
+
+            grid.innerHTML = list.map(item => {
+                const isCarousel = item.type === 'carousel';
+                return `
+                <article class="deck-wrap">
+                    ${isCarousel ? '<div class="deck-layer"></div>' : ''}
+                    <div class="content-card glass-card relative overflow-hidden p-3 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${isCarousel ? 'bg-pigeon-dark text-white' : 'bg-emerald-sheen/15 text-emerald-sheen'}">
+                                    <i class="fa-solid ${isCarousel ? 'fa-clone' : 'fa-image'} ml-1"></i>${item.typeLabel}
+                                </span>
+                                <button onclick="openPreview('${item.id}')" class="text-[10px] font-bold text-pigeon-dark hover:text-gold-accent transition">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center ml-1"></i> تكبير
+                                </button>
+                            </div>
+
+                            <iframe src="${item.embedUrl}" class="ig-frame" loading="lazy" allowtransparency="true" title="${item.title}"></iframe>
+
+                            <div class="mt-2.5 rounded-xl bg-white/80 border border-pigeon-purple/10 p-2.5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <h2 class="text-xs font-black text-text-dark">${item.title}</h2>
+                                    <span class="text-[9px] font-bold text-pigeon-purple bg-pigeon-light px-2 py-0.5 rounded-full">${item.angle}</span>
+                                </div>
+                                <p class="text-[11px] text-text-muted leading-relaxed">${item.copy}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+                            <button onclick="copyUrl('${item.url}')" class="px-2.5 py-1.5 rounded-xl bg-white/80 font-bold text-text-muted hover:text-pigeon-dark transition">
+                                <i class="fa-regular fa-copy ml-1"></i> نسخ
+                            </button>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-pigeon-dark text-white font-extrabold hover:bg-pigeon-purple transition">
+                                إنستجرام <i class="fa-solid fa-arrow-up-left-from-square mr-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openPreview(id) {
+            activeItem = contentItems.find(i => i.id === id);
+            if (!activeItem) return;
+            document.getElementById('modal-badge').innerText = `${activeItem.typeLabel} • ${activeItem.angle}`;
+            document.getElementById('modal-title').innerText = activeItem.title;
+            document.getElementById('modal-copy').innerText = activeItem.copy;
+            document.getElementById('modal-iframe').src = activeItem.embedUrl;
+            document.getElementById('modal-ig-link').href = activeItem.url;
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('preview-modal');
+            document.getElementById('modal-iframe').src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeItem = null;
+        }
+
+        function copyUrl(url) {
+            navigator.clipboard?.writeText(url);
+            const el = document.getElementById('toast');
+            el.innerText = 'تم نسخ رابط المنشور بنجاح 🕊️';
+            el.classList.remove('opacity-0');
+            setTimeout(() => el.classList.add('opacity-0'), 2000);
+        }
+
+        (function initFeathers() {
+            const canvas = document.getElementById('feathers-canvas');
+            const ctx = canvas.getContext('2d');
+            const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+            resize();
+            addEventListener('resize', resize);
+            const items = Array.from({ length: 14 }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                r: Math.random() * 7 + 6, vy: Math.random() * 0.45 + 0.25,
+                angle: Math.random() * 360, color: Math.random() > 0.5 ? '#9c27b0' : '#00b894'
+            }));
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const f of items) {
+                    f.y += f.vy; f.x += Math.sin(f.y * 0.01) * 0.45; f.angle += 0.35;
+                    if (f.y > canvas.height + 20) { f.y = -20; f.x = Math.random() * canvas.width; }
+                    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle * Math.PI / 180);
+                    ctx.globalAlpha = 0.2; ctx.fillStyle = f.color;
+                    ctx.beginPath(); ctx.ellipse(0, 0, f.r * 0.45, f.r, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+
+        updateFilterCounts();
+        renderGrid();
+    </script>
+</body>
+</html>
